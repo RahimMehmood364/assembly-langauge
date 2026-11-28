@@ -14,13 +14,13 @@ _main:
 loop_start:
     cmp esi, 10                 
     jae loop_end                
-    ; A[i] * 3 + 1
+    
     movzx eax, byte [r8 + rsi]  
     mov ebx, 3
     mul ebx                     
     add eax, 1                  
     mov edi, eax                
-    ; C[i] * 2 + 1
+    
     movzx eax, byte [r9 + rsi]  
     mov ebx, 2
     mul ebx                     
