@@ -1,8 +1,8 @@
 section .data
-    A db 2, 4, 6, 8, 10, 12, 14, 16, 18, 20     ; input array A
-    C db 4, 6, 8, 10, 12, 14, 16, 18, 20, 22    ; input array C
+    A db 2, 4, 6, 8, 10, 12, 14, 16, 18, 20     
+    C db 4, 6, 8, 10, 12, 14, 16, 18, 20, 22    
 section .bss
-    B resb 10                   ; output array B (10 bytes)
+    B resb 10                   
 section .text
     global _main
 _main:
@@ -27,19 +27,19 @@ loop_start:
     add eax, 1                  ; eax = C[i] * 2 + 1
     add edi, eax                ; total = total + eax
     ; (A[i] + C[i]) / 2
-    movzx eax, byte [r8 + rsi]  ; eax = A[i]
-    movzx ecx, byte [r9 + rsi]  ; ecx = C[i]
-    add eax, ecx                ; eax = A[i] + C[i]
-    xor edx, edx                ; clear edx before div
+    movzx eax, byte [r8 + rsi]  
+    movzx ecx, byte [r9 + rsi]  
+    add eax, ecx                
+    xor edx, edx                
     mov ebx, 2
-    div ebx                     ; eax = eax / 2
-    add edi, eax                ; total = total + eax
+    div ebx                     
+    add edi, eax                
     ; save the result
-    mov [r10 + rsi], dil        ; B[i] = total
+    mov [r10 + rsi], dil        
     inc esi                     ; i++
     jmp loop_start              ; repeat
 loop_end:
     
-    mov eax, 0x2000001          ; exit syscall
-    xor edi, edi                ; exit code 0
+    mov eax, 0x2000001          
+    xor edi, edi                
     syscall
